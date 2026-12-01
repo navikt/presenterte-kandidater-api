@@ -146,7 +146,6 @@ class CvDeltLytterTest {
         assertThat(notifikasjonsmeldingjJsonNode["utførtAvVeilederFornavn"].asString()).isEqualTo("Veileder")
         assertThat(notifikasjonsmeldingjJsonNode["utførtAvVeilederEtternavn"].asString()).isEqualTo("Veiledersen")
         assertThat(notifikasjonsmeldingjJsonNode["arbeidsgiversEpostadresser"].toList().map { it.asString() }).containsExactlyInAnyOrder("hei@arbeidsgiversdomene.no", "enansatt@trygdeetaten.no")
-        assertThat(notifikasjonsmeldingjJsonNode["meldingTilArbeidsgiver"].asString()).isEqualTo("Hei, her er en\ngod kandidat som vil føre til at du kan selge varene dine med høyere avanse!")
         assertThat(notifikasjonsmeldingjJsonNode["stillingstittel"].asString()).isEqualTo("En fantastisk stilling")
         assertThat(notifikasjonsmeldingjJsonNode["tidspunktForHendelse"].asString()).isEqualTo("2023-02-09T09:45:53.649+01:00")
         assertThat(notifikasjonsmeldingjJsonNode["@slutt_av_hendelseskjede"]).isNull()
@@ -242,7 +241,6 @@ class CvDeltLytterTest {
             "hei@arbeidsgiversdomene.no",
             "enansatt@trygdeetaten.no"
           ],
-          "meldingTilArbeidsgiver": "Hei, her er en\ngod kandidat som vil føre til at du kan selge varene dine med høyere avanse!",
           "kandidater": {
               "2331033060641": {
                 "harHullICv": true,
@@ -275,7 +273,6 @@ class CvDeltLytterTest {
             "hei@arbeidsgiversdomene.no",
             "enansatt@trygdeetaten.no"
           ],
-          "meldingTilArbeidsgiver": "Hei, her er en\ngod kandidat som vil føre til at du kan selge varene dine med høyere avanse!",
           "kandidater": {
             ${aktørIder.map {
                 """
