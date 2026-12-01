@@ -22,10 +22,10 @@ class TrukketSamtykkeLytter(
             precondition {
                 it.requireValue("@event_name", "samtykke-til-deling-av-cv-trukket")
                 it.forbidValue("@slutt_av_hendelseskjede", true)
+                it.requireKey("aktørId")
             }
             validate {
                 it.requireKey("stillingsId")
-                it.requireKey("aktørId")
             }
         }.register(this)
     }
