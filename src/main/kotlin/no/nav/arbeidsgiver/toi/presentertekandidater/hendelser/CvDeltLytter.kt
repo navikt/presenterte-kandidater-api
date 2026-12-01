@@ -94,5 +94,4 @@ data class CvDeltData(
     val utførtAvVeilederFornavn: String,
     val utførtAvVeilederEtternavn: String,
     val arbeidsgiversEpostadresser: List<String>,
-    val meldingTilArbeidsgiver: String
 )

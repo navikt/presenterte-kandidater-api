@@ -23,7 +23,6 @@ class NotifikasjonPubliserer(val rapidsConnection: RapidsConnection) {
             cvDeltData.utførtAvVeilederFornavn,
             cvDeltData.utførtAvVeilederEtternavn,
             cvDeltData.arbeidsgiversEpostadresser,
-            cvDeltData.meldingTilArbeidsgiver,
             stillingstittel
         )
 
@@ -39,7 +38,6 @@ class NotifikasjonPubliserer(val rapidsConnection: RapidsConnection) {
         val utførtAvVeilederFornavn: String,
         val utførtAvVeilederEtternavn: String,
         val arbeidsgiversEpostadresser: List<String>,
-        val meldingTilArbeidsgiver: String,
         val stillingstittel: String
     ) {
         private val objectMapper = jacksonMapperBuilder().build()

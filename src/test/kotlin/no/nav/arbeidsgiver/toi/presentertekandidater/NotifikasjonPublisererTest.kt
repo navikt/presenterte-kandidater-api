@@ -25,7 +25,6 @@ class NotifikasjonPublisererTest {
                 utførtAvVeilederFornavn = "Ada",
                 utførtAvVeilederEtternavn = "Lovelace",
                 arbeidsgiversEpostadresser = listOf("leder@example.no", "hr@example.no"),
-                meldingTilArbeidsgiver = "Kandidaten er aktuell.",
             ),
             stillingstittel = "Utvikler"
         )
@@ -42,7 +41,6 @@ class NotifikasjonPublisererTest {
               "utførtAvVeilederFornavn": "Ada",
               "utførtAvVeilederEtternavn": "Lovelace",
               "arbeidsgiversEpostadresser": ["leder@example.no", "hr@example.no"],
-              "meldingTilArbeidsgiver": "Kandidaten er aktuell.",
               "stillingstittel": "Utvikler",
               "@event_name": "notifikasjon.cv-delt"
             }
