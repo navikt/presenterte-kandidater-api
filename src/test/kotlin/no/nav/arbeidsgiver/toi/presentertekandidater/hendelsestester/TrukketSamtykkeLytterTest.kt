@@ -10,6 +10,7 @@ import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
+import org.junit.jupiter.api.assertDoesNotThrow
 import java.time.ZonedDateTime
 import java.util.*
 
@@ -96,6 +97,21 @@ class TrukketSamtykkeLytterTest {
 
         val kandidat = repository.hentKandidat(aktørId, kandidatListe.id)
         assertThat(kandidat).isNotNull
+
+        assertThat(testRapid.inspektør.size).isEqualTo(0)
+    }
+
+    @Test
+    fun `Skal ignorere melding uten aktørId`() {
+        val meldingUtenAktørId = """
+            {
+              "fnr": "5544332211",
+              "stillingsId": "${UUID.randomUUID()}",
+              "@event_name": "samtykke-til-deling-av-cv-trukket"
+            }
+        """.trimIndent()
+
+        assertDoesNotThrow { testRapid.sendTestMessage(meldingUtenAktørId) }
 
         assertThat(testRapid.inspektør.size).isEqualTo(0)
     }
