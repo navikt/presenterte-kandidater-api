@@ -27,7 +27,7 @@ fun slettKandidaterOgKandidatlister(repository: KandidatlisteRepository) {
 }
 
 private fun slettKandidater(repository: KandidatlisteRepository) {
-    val kandidater = repository.hentKandidaterOpprettetFør(seksMånederSiden())
+    val kandidater = repository.hentKandidaterOpprettetFør(nittiDagerSiden())
 
     if (kandidater.isEmpty()) return
     log.info("Skal slette ${kandidater.size} kandidater")
@@ -39,7 +39,7 @@ private fun slettKandidater(repository: KandidatlisteRepository) {
 }
 
 private fun slettKandidatlister(repository: KandidatlisteRepository) {
-    val kandidatlister = repository.hentTommeKandidatlisterSomIkkeErSlettetOgEldreEnn(seksMånederSiden())
+    val kandidatlister = repository.hentTommeKandidatlisterSomIkkeErSlettetOgSistEndretFør(nittiDagerSiden())
 
     if (kandidatlister.isEmpty()) return
     log.info("Skal slette ${kandidatlister.size} kandidatlister.")
@@ -49,4 +49,4 @@ private fun slettKandidatlister(repository: KandidatlisteRepository) {
     }
 }
 
-private fun seksMånederSiden(): ZonedDateTime = ZonedDateTime.now().minusMonths(6)
+private fun nittiDagerSiden(): ZonedDateTime = ZonedDateTime.now().minusDays(90)
