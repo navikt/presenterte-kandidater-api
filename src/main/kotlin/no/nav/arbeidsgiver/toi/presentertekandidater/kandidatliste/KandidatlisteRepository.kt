@@ -167,7 +167,7 @@ class KandidatlisteRepository(private val dataSource: DataSource) {
         }
     }
 
-    fun hentTommeKandidatlisterSomIkkeErSlettetOgEldreEnn(dato: ZonedDateTime): List<Kandidatliste> {
+    fun hentTommeKandidatlisterSomIkkeErSlettetOgSistEndretFør(dato: ZonedDateTime): List<Kandidatliste> {
         dataSource.connection.use {
             it.prepareStatement(
                 """

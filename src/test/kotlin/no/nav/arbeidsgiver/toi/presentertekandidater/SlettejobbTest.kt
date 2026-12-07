@@ -22,12 +22,12 @@ class SlettejobbTest {
     }
 
     @Test
-    fun `Slettejobb skal slette tomme kandidatlister som ikke er endret på 6mnd`() {
+    fun `Slettejobb skal slette tomme kandidatlister som ikke er endret på 90 dager`() {
         var kandidatlisteSomSkalSlettes = kandidatliste(UUID.randomUUID()).copy(
-            sistEndret = ZonedDateTime.now().minusMonths(6)
+            sistEndret = ZonedDateTime.now().minusDays(90)
         )
         var kandidatlisteSomIkkeSkalSlettes = kandidatliste(UUID.randomUUID()).copy(
-            sistEndret = ZonedDateTime.now().minusMonths(5).minusDays(15)
+            sistEndret = ZonedDateTime.now().minusDays(89)
         )
         repository.lagre(kandidatlisteSomSkalSlettes)
         repository.lagre(kandidatlisteSomIkkeSkalSlettes)
@@ -46,14 +46,14 @@ class SlettejobbTest {
     }
 
     @Test
-    fun `Skal slette kandidater som ble opprettet for 6 måneder siden`() {
-        val seksMånederSiden = ZonedDateTime.now().minusMonths(6)
+    fun `Skal slette kandidater som ble opprettet for 90 dager siden`() {
+        val nittiDagerSiden = ZonedDateTime.now().minusDays(90)
         val kandidatliste = repository.lagre(
-            kandidatliste(UUID.randomUUID()).copy(opprettet = seksMånederSiden.minusDays(1))
+            kandidatliste(UUID.randomUUID()).copy(opprettet = nittiDagerSiden.minusDays(1))
         )
         val kandidat = Testdata.lagKandidatTilKandidatliste(kandidatliste.id!!)
         repository.lagre(kandidat)
-        settOpprettetTidspunkt(kandidat.aktørId, seksMånederSiden)
+        settOpprettetTidspunkt(kandidat.aktørId, nittiDagerSiden)
         assertEquals(1, repository.hentKandidater(kandidatliste.id).size)
 
         slettKandidaterOgKandidatlister(repository)
@@ -62,14 +62,14 @@ class SlettejobbTest {
     }
 
     @Test
-    fun `Skal ikke slette kandidater som ble opprettet for under 6 måneder siden`() {
-        val seksMånederSiden = ZonedDateTime.now().minusMonths(6)
+    fun `Skal ikke slette kandidater som ble opprettet for under 90 dager siden`() {
+        val nittiDagerSiden = ZonedDateTime.now().minusDays(90)
         val kandidatliste = repository.lagre(
-            kandidatliste(UUID.randomUUID()).copy(opprettet = seksMånederSiden.minusDays(1))
+            kandidatliste(UUID.randomUUID()).copy(opprettet = nittiDagerSiden.minusDays(1))
         )
         val kandidat = Testdata.lagKandidatTilKandidatliste(kandidatliste.id!!)
         repository.lagre(kandidat)
-        settOpprettetTidspunkt(kandidat.aktørId, seksMånederSiden.plusDays(1))
+        settOpprettetTidspunkt(kandidat.aktørId, nittiDagerSiden.plusDays(1))
         assertEquals(1, repository.hentKandidater(kandidatliste.id).size)
 
         slettKandidaterOgKandidatlister(repository)
