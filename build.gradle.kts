@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     application
     id("io.github.ben-manes.versions") version "0.67.0" // Gir oversikt over nyere dependencies med "./gradlew dependencyUpdates"
 }
@@ -30,9 +30,9 @@ testing {
     }
 }
 
-val javalinVersion = "7.2.4"
-val micrometerVersion = "1.17.2"
-val flywayVersion = "13.12.1"
+val javalinVersion = "7.3.0"
+val micrometerVersion = "1.18.0"
+val flywayVersion = "13.14.0"
 val rapidsAndRiversVersion = "2026110308421793691732"
 
 dependencies {
@@ -43,17 +43,17 @@ dependencies {
     implementation("io.micrometer:micrometer-registry-prometheus:$micrometerVersion")
     implementation("io.prometheus:prometheus-metrics-exposition-textformats:1.10.0")
 
-    implementation(platform("tools.jackson:jackson-bom:3.2.4"))
+    implementation(platform("tools.jackson:jackson-bom:3.3.0"))
     implementation("tools.jackson.module:jackson-module-kotlin")
 
-    implementation("ch.qos.logback:logback-classic:1.6.6")
+    implementation("ch.qos.logback:logback-classic:1.6.8")
     implementation("net.logstash.logback:logstash-logback-encoder:9.0")
 
     implementation("org.flywaydb:flyway-core:$flywayVersion")
     implementation("org.flywaydb:flyway-database-postgresql:$flywayVersion")
     implementation("org.postgresql:postgresql:42.7.14")
     implementation("com.zaxxer:HikariCP:7.1.0")
-    implementation("no.nav.security:token-validation-core:7.0.1")
+    implementation("no.nav.security:token-validation-core:7.1.3")
 
     implementation("org.apache.kafka:kafka-clients:4.4.0")
     implementation("com.github.navikt:rapids-and-rivers:$rapidsAndRiversVersion")
@@ -62,10 +62,10 @@ dependencies {
     testImplementation("com.github.navikt.rapids-and-rivers:rapids-and-rivers-test:$rapidsAndRiversVersion")
     testImplementation("org.wiremock:wiremock-standalone:3.13.2")
     testImplementation("org.assertj:assertj-core:3.27.7")
-    testImplementation("org.mockito:mockito-core:5.24.0")
+    testImplementation("org.mockito:mockito-core:5.25.0")
     testImplementation("no.nav.security:mock-oauth2-server:6.1.4")
     testImplementation("org.testcontainers:testcontainers:2.0.5")
     testImplementation("org.testcontainers:testcontainers-postgresql:2.0.5")
     testImplementation("org.testcontainers:testcontainers-junit-jupiter:2.0.5")
-    testImplementation("io.mockk:mockk:1.14.11")
+    testImplementation("io.mockk:mockk:1.14.13")
 }
