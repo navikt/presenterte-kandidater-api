@@ -33,7 +33,7 @@ testing {
 val javalinVersion = "7.3.0"
 val micrometerVersion = "1.18.0"
 val flywayVersion = "13.14.0"
-val rapidsAndRiversVersion = "2026110308421793691732"
+val rapidsAndRiversVersion = "2026120808331796715208"
 
 dependencies {
     implementation(kotlin("stdlib"))
@@ -63,7 +63,7 @@ dependencies {
     testImplementation("org.wiremock:wiremock-standalone:3.13.2")
     testImplementation("org.assertj:assertj-core:3.27.7")
     testImplementation("org.mockito:mockito-core:5.25.0")
-    testImplementation("no.nav.security:mock-oauth2-server:6.1.4")
+    testImplementation("no.nav.security:mock-oauth2-server:8.1.0")
     testImplementation("org.testcontainers:testcontainers:2.0.5")
     testImplementation("org.testcontainers:testcontainers-postgresql:2.0.5")
     testImplementation("org.testcontainers:testcontainers-junit-jupiter:2.0.5")
